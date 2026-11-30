@@ -206,9 +206,18 @@ write_prefoverride() {
     # right pixel size. Scaling them here as well is what used to make
     # text twice too big.
     local f="$UI_FONT"
-    for k in Title Menu Status QuickSwitch NormalButton NormalTaskBar Clock ToolTip Input Label; do
+    for k in Title Menu Status NormalButton NormalTaskBar Clock ToolTip Input Label; do
       echo "${k}FontNameXft=\"$f:size=10\""
     done
+    # Alt+Tab switcher: larger text and huge icons so the list reads at a
+    # glance, with its spacing scaled like everything else.
+    echo "QuickSwitchFontNameXft=\"$f:size=14\""
+    echo "QuickSwitchHugeIcon=1"
+    echo "QuickSwitchHorzMargin=$(mul 6 "$s")"
+    echo "QuickSwitchVertMargin=$(mul 6 "$s")"
+    echo "QuickSwitchIconMargin=$(mul 4 "$s")"
+    echo "QuickSwitchIconBorder=$(mul 2 "$s")"
+    echo "QuickSwitchSeparatorSize=$(mul 6 "$s")"
     echo "ActiveButtonFontNameXft=\"$f:bold:size=10\""
     echo "ActiveTaskBarFontNameXft=\"$f:bold:size=10\""
     # Window buttons on the left, macOS order: close, minimize, maximize.
